@@ -1,0 +1,78 @@
+# .gitignore - Transponder AI
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Backend data and models (generated at runtime)
+backend/data/
+backend/models/
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Data files (sensitive - do not commit)
+*.xlsx
+*.xls
+*.csv
+*.pkl
+*.joblib
+
+# Misc
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Local tooling / packaged copies (not part of the app source)
+unslop/
+delivery/
+*.tsbuildinfo
