@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Activity, FileText, Github, Globe, Linkedin, Layers, ShieldAlert,
   Cpu, Sigma, Gauge, Wrench, CheckCircle2, BarChart3, Share2, Repeat,
@@ -16,6 +16,26 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
         <div className="text-slate-400 text-sm leading-relaxed">{children}</div>
       </div>
     </div>
+  );
+}
+
+function Avatar() {
+  const srcs = ["/profile.jpg", "/profile.png", "/profile.jpeg", "/profile.webp"];
+  const [i, setI] = useState(0);
+  if (i >= srcs.length) {
+    return (
+      <div className="w-20 h-24 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white text-3xl font-bold shrink-0">
+        G
+      </div>
+    );
+  }
+  return (
+    <img
+      src={srcs[i]}
+      alt="Ghaïeth Mouelhi"
+      onError={() => setI((n) => n + 1)}
+      className="w-20 h-24 rounded-xl object-cover border border-white/10 shrink-0"
+    />
   );
 }
 
@@ -47,9 +67,7 @@ export default function About() {
       {/* Developer Profile Card */}
       <Card>
         <div className="flex flex-col lg:flex-row items-center gap-6 p-6">
-          <div className="w-20 h-24 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white text-3xl font-bold">
-            G
-          </div>
+          <Avatar />
           <div className="flex-1">
             <div className="flex flex-col lg:flex-row items-center gap-4">
               <h2 className="text-2xl font-bold text-slate-100">Ghaïeth Mouelhi</h2>
