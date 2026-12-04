@@ -87,6 +87,7 @@ python -m app.train --file VOTREFICHIER.xlsx
 | **AI Model Training** | lignes utilisées / exclues, features, paramètres, dernier entraînement, boutons Train / Evaluate / Save / Retrain |
 | **Data Import** | import Excel → vérification structure → nettoyage → aperçu → analyse IA → export Excel/CSV ; historique des analyses activables |
 | **Maintenance Recommendations** | liste priorisée des transpondeurs à contrôler : type d'anomalie, diagnostic, solution |
+| **Optimisation** | plan d'intervention MILP (PuLP/CBC) : sélection sous budget et capacité, échéances par risque, comparaison avec une heuristique gloutonne |
 | **Settings** | seuils configurables (tension, ratios, resets, niveaux de risque) ; état des intégrations PLC/MES/SCADA (affichées **non connectées** : elles ne sont pas implémentées) |
 | **About** | informations sur l'application, stack technique, avertissements |
 
@@ -95,7 +96,8 @@ python -m app.train --file VOTREFICHIER.xlsx
 `GET /api/dashboard` · `GET /api/segments` · `GET /api/transponders?search=&segment=&risk=&sort=&order=&page=&size=` ·
 `GET /api/transponders/{id}` · `POST /api/model/train` · `POST /api/model/evaluate` · `GET /api/model/info` ·
 `GET /api/recommendations` · `POST /api/import` (multipart) · `GET /api/analyses` · `POST /api/analyses/{id}/activate` ·
-`GET /api/export?fmt=xlsx\|csv` · `GET /api/report/pdf?transponder=` · `GET\|POST /api/config`
+`GET /api/export?fmt=xlsx\|csv` · `GET /api/report/pdf?transponder=` · `GET\|POST /api/config` ·
+`GET /api/optimize/constraints` · `POST /api/optimize/schedule`
 
 ## 8. Méthode de calcul du score de santé
 
@@ -139,5 +141,25 @@ seule image) et un `render.yaml` prêt pour un déploiement gratuit sur Render :
 En l'absence de `ACT.xlsx` (données confidentielles, non versionnées), le backend
 démarre automatiquement sur un **jeu de démonstration synthétique** clairement
 identifié dans `backend/app/demo.py` — il ne s'agit pas des données réelles.
+
+## 13. Optimisation des interventions (Recherche Opérationnelle)
+
+La page **Optimisation** ajoute une couche de décision au-dessus du scoring : elle choisit
+*quels* transpondeurs réparer et *quel jour*, sous contraintes de ressources.
+
+- **Modèle** : programme linéaire en nombres entiers (PLNE) résolu par **CBC** via **PuLP**
+  (`backend/app/optimization.py`).
+- **Variables** : `x[i,t] ∈ {0,1}` (intervention `i` planifiée le jour `t`), `y[i] ∈ {0,1}`
+  (appareil sélectionné).
+- **Objectif** : maximiser la priorité couverte `Σ p_i·y_i`, avec une légère pénalité pour
+  planifier tôt (`− ε·Σ t·x[i,t]`).
+- **Contraintes** : une intervention par appareil sélectionné, échéances dures par niveau de
+  risque, capacité journalière `techniciens × heures`, budget pièces détachées.
+- **Comparaison** : chaque plan est confronté à une **heuristique gloutonne** (priorité
+  décroissante, premier créneau libre) pour chiffrer l'apport de l'optimisation exacte
+  (interventions, priorité couverte, heures, coût).
+
+Exemple (30 candidats, 2 techniciens × 8 h, budget 2 500 DZD) : MILP **20 interventions /
+63 %** de priorité couverte contre glouton **15 / 57 %**, pour un même budget.
 
 ---

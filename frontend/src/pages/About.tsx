@@ -145,6 +145,13 @@ export default function About() {
             maintenance (tension basse, NoAck élevé, retransmissions, resets, surconsommation) avec une
             solution proposée, exportable en Excel/CSV/PDF.
           </Step>
+          <Step n={7} title="Optimisation des interventions (PLNE)">
+            Passage de la priorisation à la décision&nbsp;: un programme linéaire en nombres entiers
+            (PuLP/CBC) sélectionne les interventions et les place sur l'horizon en maximisant la
+            priorité couverte, sous contraintes de capacité journalière (techniciens × heures), de
+            budget et d'échéances par niveau de risque. Le plan est comparé à une heuristique
+            gloutonne pour chiffrer l'apport de l'optimisation exacte.
+          </Step>
         </div>
       </Card>
 
