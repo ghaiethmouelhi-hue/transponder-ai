@@ -9,6 +9,7 @@ const DICT: Record<string, [string, string]> = {
   dashboard: ["Tableau de bord", "Dashboard"],
   monitoring: ["Surveillance", "Transponder Monitoring"],
   recommendations: ["Recommandations", "Maintenance Recommendations"],
+  optimization: ["Optimisation", "Optimization"],
   training: ["Entraînement IA", "AI Model Training"],
   import: ["Import de données", "Data Import"],
   settings: ["Seuils & Configuration", "Thresholds & Configuration"],

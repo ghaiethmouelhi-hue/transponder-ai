@@ -28,6 +28,7 @@ from sklearn.model_selection import KFold
 from . import demo as demo_mod
 from . import diagnostics as dg
 from . import ml as ml_mod
+from . import optimization as opt_mod
 from .data_processing import load_excel
 from .pdf import maintenance_pdf, transponder_pdf
 
@@ -680,6 +681,20 @@ def write_config(body: dict):
     rescore_all()
     return {"message": "Configuration saved and datasets re-scored.",
             "thresholds": merged}
+
+
+# ----------------------------------------------------------- operations research
+@app.get("/api/optimize/constraints")
+def optimize_constraints():
+    return _py(opt_mod.get_constraints(active()))
+
+
+@app.post("/api/optimize/schedule")
+def optimize_schedule(body: dict | None = Body(default=None)):
+    try:
+        return _py(opt_mod.optimize(active(), body or {}))
+    except Exception as exc:  # pragma: no cover - defensive
+        raise HTTPException(status_code=400, detail=f"Optimization failed: {exc}")
 
 
 # ----------------------------------------------------------- static SPA

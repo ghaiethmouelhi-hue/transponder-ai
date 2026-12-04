@@ -1,4 +1,4 @@
-import { LayoutDashboard, Activity, ChartLine, Cpu, FileText, Layers, Activity as ActivityIcon, Database, Wrench, ShieldAlert, Sun, Moon, Languages, Info } from "lucide-react";
+import { LayoutDashboard, Activity, ChartLine, Cpu, FileText, Layers, Activity as ActivityIcon, Database, Wrench, ShieldAlert, Sun, Moon, Languages, Info, Sigma } from "lucide-react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "./theme";
 import { useLang } from "./i18n";
@@ -12,6 +12,7 @@ const NAV: NavItem[] = [
   { to: "/ai", label: "ai_center", icon: Cpu },
   { to: "/transponder/:id", label: "diagnostic", icon: ShieldAlert },
   { to: "/recommendations", label: "recommendations", icon: Wrench },
+  { to: "/optimization", label: "optimization", icon: Sigma },
   { to: "/training", label: "training", icon: ChartLine },
   { to: "/import", label: "import", icon: Layers },
   { to: "/settings", label: "settings", icon: Database },

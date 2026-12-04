@@ -7,3 +7,4 @@ scikit-learn
 openpyxl
 joblib
 reportlab
+pulp==3.0.2

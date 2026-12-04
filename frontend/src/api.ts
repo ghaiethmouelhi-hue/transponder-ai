@@ -116,3 +116,46 @@ export const SEVERITY_COLORS: Record<string, string> = {
   Normal: "#16a34a", "Low Risk": "#2563eb", "Medium Risk": "#ea580c",
   "High Risk": "#dc2626", Critical: "#7f1d1d",
 };
+
+// ------------------------------------------------- operations research (MILP)
+export interface OptParams {
+  horizon_days: number; technicians: number; hours_per_day_per_tech: number;
+  budget: number; max_candidates: number;
+}
+export interface OptKpis {
+  candidates: number; selected: number; coverage_pct: number;
+  priority_total: number; priority_covered: number; priority_covered_pct: number;
+  total_hours: number; capacity_hours: number; hours_util_pct: number;
+  total_cost: number; budget: number; budget_util_pct: number;
+}
+export interface OptItem {
+  transponder_id: string; segment_id: string; segment_pos: string;
+  risk_level: Risk; risk_score: number; priority: number;
+  duration_h: number; cost: number; deadline: number; diagnostic: string;
+  day: number; date: string; day_index: number;
+}
+export interface OptDay {
+  day: number; date: string; devices: number; hours: number;
+  capacity_hours: number; utilization_pct: number;
+}
+export interface OptConstraints {
+  defaults: OptParams;
+  risk_meta: Record<string, { duration_h: number; cost: number; due: number; bonus: number }>;
+  available: { candidates: number; by_level: Record<string, number> };
+}
+export interface OptResult {
+  params: OptParams;
+  solver: { name: string; status: string; objective: number; variables: number; constraints: number };
+  kpis: OptKpis;
+  baseline: OptKpis;
+  improvement: { selected_gain: number; priority_points_gain: number };
+  per_day: OptDay[];
+  schedule: OptItem[];
+}
+
+export function getOptimizeConstraints() {
+  return api<OptConstraints>("/optimize/constraints");
+}
+export function optimizeSchedule(body: Partial<OptParams>) {
+  return api<OptResult>("/optimize/schedule", { method: "POST", body: JSON.stringify(body) });
+}

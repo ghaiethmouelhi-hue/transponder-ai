@@ -10,6 +10,7 @@ import Diagnostic from "./pages/Diagnostic";
 import Training from "./pages/Training";
 import ImportPage from "./pages/Import";
 import Recommendations from "./pages/Recommendations";
+import Optimization from "./pages/Optimization";
 import Settings from "./pages/Settings";
 import About from "./pages/About";
 import { ThemeProvider } from "./theme";
@@ -29,6 +30,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             <Route path="/training" element={<Training />} />
             <Route path="/import" element={<ImportPage />} />
             <Route path="/recommendations" element={<Recommendations />} />
+            <Route path="/optimization" element={<Optimization />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<Navigate to="/" replace />} />
