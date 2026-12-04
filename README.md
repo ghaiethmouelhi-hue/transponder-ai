@@ -159,7 +159,7 @@ La page **Optimisation** ajoute une couche de décision au-dessus du scoring : e
   décroissante, premier créneau libre) pour chiffrer l'apport de l'optimisation exacte
   (interventions, priorité couverte, heures, coût).
 
-Exemple (30 candidats, 2 techniciens × 8 h, budget 2 500 DZD) : MILP **20 interventions /
+Exemple (30 candidats, 2 techniciens × 8 h, budget 2 500 EUR) : MILP **20 interventions /
 63 %** de priorité couverte contre glouton **15 / 57 %**, pour un même budget.
 
 ---

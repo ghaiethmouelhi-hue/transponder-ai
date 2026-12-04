@@ -77,7 +77,7 @@ export default function Optimization() {
           <Field label={L("Horizon (jours)", "Horizon (days)")} value={form.horizon_days} onChange={(v) => set("horizon_days", v)} min={1} max={30} />
           <Field label={L("Techniciens", "Technicians")} value={form.technicians} onChange={(v) => set("technicians", v)} min={1} max={50} />
           <Field label={L("Heures/jour/tech", "Hours/day/tech")} value={form.hours_per_day_per_tech} onChange={(v) => set("hours_per_day_per_tech", v)} min={1} max={24} step={0.5} />
-          <Field label={L("Budget (DZD)", "Budget (DZD)")} value={form.budget} onChange={(v) => set("budget", v)} min={0} step={100} />
+          <Field label={L("Budget (EUR)", "Budget (EUR)")} value={form.budget} onChange={(v) => set("budget", v)} min={0} step={100} />
           <Field label={L("Candidats max", "Max candidates")} value={form.max_candidates} onChange={(v) => set("max_candidates", v)} min={1} max={200} />
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -112,7 +112,7 @@ export default function Optimization() {
             <StatCard label={L("Utilisation capacité", "Capacity utilization")} accent="green" icon={Gauge}
               value={`${res.kpis.hours_util_pct}%`} sub={`${res.kpis.total_hours}/${res.kpis.capacity_hours} h`} />
             <StatCard label={L("Budget consommé", "Budget used")} accent="amber" icon={Layers}
-              value={`${res.kpis.budget_util_pct}%`} sub={`${res.kpis.total_cost}/${res.kpis.budget} DZD`} />
+              value={`${res.kpis.budget_util_pct}%`} sub={`${res.kpis.total_cost}/${res.kpis.budget} EUR`} />
           </div>
 
           <Card>
@@ -162,7 +162,7 @@ export default function Optimization() {
                       <td className="px-3 py-3"><RiskBadge level={it.risk_level} small /></td>
                       <td className="px-3 py-3 text-right text-slate-300">{it.risk_score.toFixed(1)}</td>
                       <td className="px-3 py-3 text-right text-slate-400">{it.duration_h} h</td>
-                      <td className="px-3 py-3 text-right text-slate-400">{it.cost} DZD</td>
+                      <td className="px-3 py-3 text-right text-slate-400">{it.cost} EUR</td>
                       <td className="px-3 py-3 text-slate-400 text-xs leading-snug max-w-[22rem]">{it.diagnostic}</td>
                     </tr>
                   ))}
